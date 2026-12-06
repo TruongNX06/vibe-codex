@@ -1,0 +1,400 @@
+:root[data-theme="mid-autumn"] {
+  color-scheme: dark;
+  --page: #141224;
+  --header: #20192f;
+  --card: #241d35;
+  --field: #181427;
+  --border: #4c3e5c;
+  --text: #fff5e9;
+  --muted: #e0d1e8;
+  --subtle: #bca9c9;
+  --accent: #ffd89c;
+  --green: #a6dbb9;
+  --danger: #ffacbb;
+  --season-sky: #392d57;
+  --season-stage: #151426;
+  --season-ink: #2c1a26;
+  --season-button-end: #edae66;
+}
+
+:root[data-theme="christmas"] {
+  color-scheme: dark;
+  --page: #0f191b;
+  --header: #142824;
+  --card: #1a2b2a;
+  --field: #11201f;
+  --border: #355950;
+  --text: #f1fbf6;
+  --muted: #c4ddd3;
+  --subtle: #a2c3b6;
+  --accent: #c2ebd4;
+  --green: #99dbc2;
+  --danger: #ffadb9;
+  --season-sky: #244b43;
+  --season-stage: #101c24;
+  --season-ink: #122920;
+  --season-button-end: #99cfb6;
+}
+
+:root:is([data-theme="mid-autumn"], [data-theme="christmas"]) {
+  --season-control: color-mix(in srgb, var(--card) 90%, var(--accent));
+  --season-hover: color-mix(in srgb, var(--card) 81%, var(--accent));
+  --season-edge: color-mix(in srgb, var(--card) 49%, var(--accent));
+  --season-glow: color-mix(in srgb, var(--accent) 23%, transparent);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 24% 0%, var(--season-sky), transparent 46rem) no-repeat var(--page);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) :is(.app-header, .history-item) {
+  border-color: var(--border);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) :is(.header-button, .secondary-button, kbd, .empty-icon, .music-icon),
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) #theme-select {
+  border-color: var(--season-edge);
+  background: var(--season-control);
+  color: var(--text);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) :is(.header-button, .secondary-button):hover:not(:disabled),
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) :is(#theme-select, #track):hover,
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .preview-button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--season-hover);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .switch,
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) :is(#entries, #track) {
+  border-color: var(--season-edge);
+  background: var(--field);
+  color: var(--text);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) #entries:focus {
+  border-color: var(--accent);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .header-button[aria-pressed="true"] .switch {
+  border-color: var(--season-edge);
+  background: var(--accent);
+  transition: none;
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .header-button[aria-pressed="true"] .switch::after {
+  background: var(--season-ink);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) :is(.list-actions .icon, .music-icon, .empty-icon, .preview-button, .winner-name) {
+  color: var(--accent);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .tab-count {
+  background: var(--season-control);
+  color: var(--muted);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .tab[aria-selected="true"] {
+  color: var(--accent);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .tab[aria-selected="true"]::after {
+  background: var(--accent);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .tab[aria-selected="true"] .tab-count {
+  background: var(--season-hover);
+  color: var(--accent);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .stage {
+  border-color: var(--border);
+  background: radial-gradient(ellipse at 48% 34%, var(--season-sky), transparent 75%), var(--season-stage);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .wheel::before,
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .wheel::after {
+  border-color: var(--season-glow);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .wheel-rim {
+  border-color: var(--season-edge);
+  background: var(--card);
+  box-shadow: 0 5px 23px #070b13a6, 0 0 36px var(--season-glow);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .pointer::before {
+  background: linear-gradient(165deg, var(--text), var(--season-button-end));
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .pointer::after {
+  background: linear-gradient(154deg, var(--text), var(--accent));
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .wheel-hub {
+  border-color: var(--accent);
+  background: radial-gradient(circle at 40% 30%, var(--season-hover), var(--field) 76%);
+  color: var(--text);
+  box-shadow: 0 0 0 4px #100e1994, 0 4px 13px #100e1994;
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .wheel-hub:hover:not(:disabled),
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .stage.is-spinning .wheel-hub {
+  background: var(--season-hover);
+  box-shadow: 0 0 0 4px #100e1994, 0 0 20px var(--season-glow);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .primary-button {
+  border-color: var(--accent);
+  background: linear-gradient(111deg, var(--accent), var(--season-button-end));
+  color: var(--season-ink);
+  box-shadow: 0 4px 17px var(--season-glow);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .primary-button:hover:not(:disabled) {
+  background: linear-gradient(111deg, var(--text), var(--accent));
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .primary-button:disabled {
+  border-color: var(--season-edge);
+  background: var(--season-hover);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .dialog {
+  border-color: var(--season-edge);
+  background: var(--card);
+  box-shadow: 0 23px 70px #050307b3, 0 0 38px var(--season-glow);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .dialog::backdrop {
+  background: color-mix(in srgb, var(--page) 74%, transparent);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .result-dialog {
+  background: radial-gradient(ellipse at 50% 3%, var(--season-hover), transparent 70%), var(--card);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .result-icon {
+  border-color: var(--season-edge);
+  background: var(--season-control);
+  color: var(--accent);
+  box-shadow: 0 0 25px var(--season-glow);
+}
+
+:is([data-theme="mid-autumn"], [data-theme="christmas"]) .dialog-copy {
+  color: var(--muted);
+}
+
+[data-theme="mid-autumn"] .stage::before {
+  background: radial-gradient(circle, #dbc1ff4d 0.65px, transparent 1.1px) 8px 11px / 27px 27px;
+}
+
+[data-theme="mid-autumn"] .stage::after {
+  position: absolute;
+  z-index: -1;
+  inset: clamp(18px, 5%, 36px) 6% auto auto;
+  width: clamp(56px, 13%, 116px);
+  aspect-ratio: 1;
+  border: 1px solid #fff1c8;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 62% 34%, #d5a36b53 0 9%, transparent 13%),
+    radial-gradient(ellipse at 31% 65%, #cd96565c 0 13%, transparent 19%),
+    radial-gradient(ellipse at 37% 30%, #ce9c5233 0 7%, transparent 13%),
+    radial-gradient(circle at 32% 20%, #fff4cd, #f6cf86 69%, #dc9955);
+  box-shadow: 0 0 38px #ffce8170, 0 0 85px #dd9a6a28;
+  pointer-events: none;
+  content: "";
+}
+
+[data-theme="mid-autumn"] .stage-stars i {
+  --color: #ffdc9e;
+}
+
+.mid-autumn-lantern,
+.christmas-snow,
+[data-theme="christmas"] .stage-stars {
+  display: none;
+}
+
+[data-theme="mid-autumn"] .mid-autumn-lantern {
+  --lantern-shape: polygon(50% 0, 62% 33%, 98% 35%, 70% 57%, 79% 94%, 50% 74%, 21% 94%, 30% 57%, 2% 35%, 38% 33%);
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(48px, 13%, 98px);
+  filter: drop-shadow(0 0 12px #ff9a4960);
+  pointer-events: none;
+}
+
+.mid-autumn-lantern::before {
+  width: 1px;
+  height: clamp(15px, 3.1vw, 41px);
+  background: linear-gradient(#bd795b87, #ffcf84);
+  content: "";
+}
+
+.mid-autumn-lantern::after {
+  width: 13%;
+  aspect-ratio: 1 / 1.5;
+  margin-top: -16%;
+  background: linear-gradient(#ffda8f 0 36%, #ff755a 36% 85%, #ffb266 85%);
+  clip-path: polygon(44% 0, 56% 0, 56% 30%, 80% 38%, 100% 100%, 0 100%, 20% 38%, 44% 30%);
+  content: "";
+}
+
+.lantern-star {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #ffcf75;
+  clip-path: var(--lantern-shape);
+}
+
+.lantern-star::before {
+  position: absolute;
+  inset: 6%;
+  background:
+    radial-gradient(circle at 50% 51%, #fff6cf 0 4%, #ffd88a 5% 8%, transparent 9%),
+    conic-gradient(from -2deg at 50% 51%,
+      #ffd383 0deg 4deg, #f57844 4deg 72deg,
+      #ffd383 72deg 76deg, #cf3e40 76deg 144deg,
+      #ffd383 144deg 148deg, #f57844 148deg 212deg,
+      #ffd383 212deg 216deg, #d94642 216deg 284deg,
+      #ffd383 284deg 288deg, #f57844 288deg 360deg);
+  clip-path: var(--lantern-shape);
+  content: "";
+}
+
+@media (max-width: 480px) {
+  [data-theme="mid-autumn"] .mid-autumn-lantern {
+    left: 4%;
+  }
+
+  [data-theme="mid-autumn"] .stage::after {
+    inset: 13px 4% auto auto;
+  }
+}
+
+[data-theme="christmas"] .stage {
+  background:
+    radial-gradient(ellipse at 92% 8%, #80354d3d, transparent 54%),
+    radial-gradient(ellipse at 46% 36%, var(--season-sky), transparent 75%),
+    var(--season-stage);
+}
+
+[data-theme="christmas"] .stage::before,
+[data-theme="christmas"] .stage::after {
+  position: absolute;
+  z-index: -2;
+  inset: auto 5% 14px auto;
+  width: clamp(68px, 18%, 155px);
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(159deg, #afcdbf, #5e8c7c 38%, #2f5850 73%, #24443f);
+  clip-path: polygon(50% 0, 75% 31%, 65% 29%, 89% 58%, 74% 53%, 100% 83%, 58% 76%, 58% 98%, 42% 98%, 42% 76%, 0 83%, 26% 53%, 11% 58%, 35% 29%, 25% 31%);
+  mask-image: linear-gradient(#000 46%, transparent 100%);
+  opacity: 0.75;
+  pointer-events: none;
+  content: "";
+}
+
+[data-theme="christmas"] .stage::after {
+  inset: auto auto 23px 7%;
+  width: clamp(48px, 12%, 112px);
+  opacity: 0.52;
+}
+
+[data-theme="christmas"] .christmas-snow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.christmas-snow i {
+  --snow-drift: 12px;
+  --snow-duration: 11s;
+  position: absolute;
+  inset: 0 auto 0 var(--snow-x);
+  color: #e4f8f3;
+  font: 14px / 1 "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+  opacity: 0.9;
+}
+
+.christmas-snow i:nth-child(even) {
+  --snow-drift: -11px;
+  --snow-duration: 15s;
+  font-size: 19px;
+}
+
+.christmas-snow i:nth-child(3n) {
+  --snow-duration: 9s;
+  opacity: 0.6;
+}
+
+.christmas-snow i::before {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  text-shadow: 0 0 6px #e4f8f370;
+  content: "\2744\fe0e";
+}
+
+.christmas-snow i:nth-child(3n)::before {
+  width: 4px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+[data-theme="christmas"] .christmas-snow i {
+  animation: christmas-snowfall var(--snow-duration) linear infinite;
+  animation-delay: calc(-1 * var(--snow-phase) * var(--snow-duration));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="mid-autumn"] .stage-stars i {
+    animation: moon-starlight 4.5s ease-in-out infinite alternate;
+  }
+
+  [data-theme="mid-autumn"] .stage-stars i:nth-child(even) {
+    animation-delay: -2.5s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="christmas"] .christmas-snow i {
+    --snow-drift: 0px;
+    --snow-duration: 16s;
+    animation-duration: var(--snow-duration) !important;
+  }
+
+  [data-theme="christmas"] .christmas-snow i:nth-child(even) {
+    --snow-duration: 21s;
+  }
+
+  [data-theme="christmas"] .christmas-snow i:nth-child(3n) {
+    --snow-duration: 13s;
+  }
+}
+
+@keyframes moon-starlight {
+  from { opacity: 0.36; scale: 0.86; }
+  to { opacity: 0.96; scale: 1.08; }
+}
+
+@keyframes christmas-snowfall {
+  from { transform: translateY(-8%); }
+  50% { transform: translate(var(--snow-drift), 48%); }
+  to { transform: translateY(104%); }
+}

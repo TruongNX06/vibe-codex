@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9faff">
+  <title>Vòng quay may mắn | Quay Tên</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tet.css">
+  <link rel="stylesheet" href="seasonal.css">
+  <script defer src="audio.js"></script>
+  <script defer src="tet.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="icon-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4 5 6m0-6-5 6"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+    <symbol id="icon-contract" viewBox="0 0 24 24"><path d="M4 8h4V4m12 4h-4V4M4 16h4v4m12-4h-4v4"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m19 0v-2a4 4 0 0 0-3-3.87M15 3.13a4 4 0 0 1 0 7.74"/><circle cx="9.5" cy="7" r="4"/></symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 6v6h6m3-4v4l3 2"/></symbol>
+    <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M3 6h2.5c5.8 0 7.2 12 13 12H21M3 18h2.5C11.3 18 12.7 6 18.5 6H21m-3-3 3 3-3 3m0 6 3 3-3 3"/></symbol>
+    <symbol id="icon-sort" viewBox="0 0 24 24"><path d="M6 4v16m-3-3 3 3 3-3m4-6 3-7 3 7m-5-.9h4m-5 4.9h6l-6 5h6"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18m-2 0-1 14H6L5 6m4 0V3h6v3m-5 4v6m4-6v6"/></symbol>
+    <symbol id="icon-note" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+    <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="icon-spin" viewBox="0 0 24 24"><path d="M20 7a8 8 0 1 0 .9 8m-.9-12v4h-4"/></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4M7 4h10v6a5 5 0 0 1-10 0V4Zm0 2H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4"/></symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="header-inner shell">
+      <div class="brand">
+        <img class="brand-mark" src="logo.png" width="37" height="37" alt="">
+        <span>Quay Tên-NXT</span>
+      </div>
+      <div class="header-actions">
+        <button class="header-button" id="sound-toggle" type="button" aria-pressed="true" aria-label="Âm thanh của app">
+          <svg class="icon" aria-hidden="true"><use href="#icon-volume"></use></svg>
+          <span class="header-label">Âm thanh</span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+        <button class="header-button fullscreen-button" id="fullscreen" type="button" aria-pressed="false" aria-label="Toàn màn hình" title="Toàn màn hình">
+          <svg class="icon" aria-hidden="true"><use href="#icon-expand"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell main">
+    <div class="page-heading">
+      <div>
+        <h1 id="page-title">Vòng quay may mắn</h1>
+        <p>Chọn ngẫu nhiên một người từ danh sách của bạn.</p>
+      </div>
+      <div class="theme-controls">
+        <label class="theme-picker" for="theme-select">
+          <span>Giao diện</span>
+          <span class="theme-select-wrap">
+            <select id="theme-select">
+              <option value="default">Mặc định</option>
+              <option value="tet">Tết</option>
+              <option value="mid-autumn">Trung thu</option>
+              <option value="christmas">Giáng sinh</option>
+            </select>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="board">
+      <section class="stage" aria-label="Vòng quay">
+        <div class="stage-stars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="mid-autumn-lantern" aria-hidden="true">
+          <span class="lantern-star"></span>
+        </div>
+        <div class="christmas-snow" aria-hidden="true">
+          <i style="--snow-x: 5%; --snow-phase: 0.13"></i>
+          <i style="--snow-x: 10%; --snow-phase: 0.52"></i>
+          <i style="--snow-x: 13%; --snow-phase: 0.79"></i>
+          <i style="--snow-x: 19%; --snow-phase: 0.91"></i>
+          <i style="--snow-x: 24%; --snow-phase: 0.24"></i>
+          <i style="--snow-x: 29%; --snow-phase: 0.66"></i>
+          <i style="--snow-x: 36%; --snow-phase: 0.06"></i>
+          <i style="--snow-x: 42%; --snow-phase: 0.86"></i>
+          <i style="--snow-x: 48%; --snow-phase: 0.32"></i>
+          <i style="--snow-x: 52%; --snow-phase: 0.97"></i>
+          <i style="--snow-x: 59%; --snow-phase: 0.45"></i> 
+          <i style="--snow-x: 65%; --snow-phase: 0.10"></i>
+          <i style="--snow-x: 71%; --snow-phase: 0.83"></i>
+          <i style="--snow-x: 77%; --snow-phase: 0.18"></i>
+          <i style="--snow-x: 82%; --snow-phase: 0.38"></i>
+          <i style="--snow-x: 86%; --snow-phase: 0.73"></i>
+          <i style="--snow-x: 91%; --snow-phase: 0.57"></i>
+          <i style="--snow-x: 95%; --snow-phase: 0.28"></i>
+        </div>
+        <canvas class="tet-petals" id="tet-decor" aria-hidden="true" hidden></canvas>
+        <div class="wheel" id="wheel">
+          <div class="wheel-rim">
+            <canvas id="wheel-canvas" width="460" height="460" role="img" aria-label="Vòng quay tên"></canvas>
+          </div>
+          <div class="pointer" aria-hidden="true"></div>
+          <button class="wheel-hub" id="wheel-hub" type="button" aria-label="Quay vòng" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
+          </button>
+        </div>
+        <div class="spin-controls">
+          <button class="button primary-button spin-button" id="spin" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-spin"></use></svg>
+            <span id="spin-label">Quay ngay</span>
+          </button>
+          <div class="spin-hint">
+            <span id="shortcut-hint">Nhấn <kbd>Space</kbd> để quay</span>
+            <span id="empty-hint" hidden>Thêm tên để bắt đầu</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Danh sách và cài đặt">
+        <section class="card list-card" aria-label="Người tham gia và lịch sử">
+          <div class="tabs" role="tablist" aria-label="Danh sách và lịch sử">
+            <button class="tab" id="entries-tab" type="button" role="tab" aria-selected="true" aria-controls="entries-panel">
+              <svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg>
+              Danh sách <span class="tab-count" id="entry-count">0</span>
+            </button>
+            <button class="tab" id="history-tab" type="button" role="tab" aria-selected="false" aria-controls="history-panel" tabindex="-1">
+              <svg class="icon" aria-hidden="true"><use href="#icon-history"></use></svg>
+              Lịch sử <span class="tab-count" id="history-count">0</span>
+            </button>
+          </div>
+
+          <div class="tab-panel" id="entries-panel" role="tabpanel" aria-labelledby="entries-tab">
+            <div class="field-heading">
+              <label for="entries">Tên người tham gia</label>
+              <p id="entries-hint">Nhập hoặc dán tên, mỗi người một dòng.</p>
+            </div>
+            <div class="list-actions" aria-label="Sắp xếp danh sách">
+              <button class="button secondary-button" id="shuffle" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-shuffle"></use></svg> Xáo trộn
+              </button>
+              <button class="button secondary-button" id="sort" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-sort"></use></svg> Sắp xếp A–Z
+              </button>
+            </div>
+            <textarea id="entries" rows="9" aria-describedby="entries-hint" placeholder="Thêm tên người tham gia…" spellcheck="false" autocomplete="off"></textarea>
+            <div class="panel-footer">
+              <span class="save-status" id="save-status" role="status"><span></span><span id="save-label">Đã tự động lưu</span></span>
+              <button class="text-button" id="clear-entries" type="button" aria-label="Xóa hết danh sách">
+                <svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg> Xóa hết
+              </button>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="history-panel" role="tabpanel" aria-labelledby="history-tab" tabindex="0" hidden>
+            <div class="history-empty" id="empty-history">
+              <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#icon-history"></use></svg></span>
+              <p>Chưa có lượt quay</p>
+            </div>
+            <ol class="history-items" id="history-items" aria-label="Kết quả theo thứ tự mới nhất" hidden></ol>
+            <div class="panel-footer history-footer">
+              <button class="text-button" id="clear-history" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg> Xóa lịch sử
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card music-card" aria-labelledby="music-label">
+          <div class="music-heading">
+            <span class="music-icon"><svg class="icon" aria-hidden="true"><use href="#icon-note"></use></svg></span>
+            <div>
+              <label id="music-label" for="track">Nhạc nền</label>
+              <p id="music-hint">Phát trong lúc quay</p>
+            </div>
+          </div>
+          <div class="music-controls">
+            <div class="select-wrap">
+              <select id="track" aria-describedby="music-hint">
+                <option value="pop">Pop Neon</option>
+                <option value="disco">Disco Phố Đêm</option>
+                <option value="chill">Chill Mùa Hè</option>
+                <option value="co-gai-m52">Cô gái M52</option>
+                <option value="effects">Chỉ âm hiệu</option>
+              </select>
+              <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+            </div>
+            <button class="button secondary-button preview-button" id="preview" type="button" aria-label="Nghe thử" title="Nghe thử" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
+            </button>
+          </div>
+          <audio id="song-player" src="co-gai-m52.mp3" preload="none"></audio>
+        </section>
+      </aside>
+    </div>
+    <div class="sr-only" id="announcement" role="status"></div>
+  </main>
+
+  <dialog class="dialog result-dialog" id="result-dialog" aria-labelledby="result-title winner-name" aria-describedby="result-question">
+    <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+    <div class="result-icon" aria-hidden="true"><svg class="icon"><use href="#icon-trophy"></use></svg></div>
+    <h2 id="result-title">Người may mắn</h2>
+    <p class="winner-name" id="winner-name"></p>
+    <p class="dialog-copy" id="result-question">Bạn muốn giữ hay loại tên này khỏi danh sách?</p>
+    <div class="dialog-actions">
+      <button class="button secondary-button" id="remove-winner" type="button">Loại khỏi danh sách</button>
+      <button class="button primary-button" id="keep-winner" type="button" autofocus>Giữ trong danh sách</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog confirm-dialog" id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-copy">
+    <h2 id="clear-title"></h2>
+    <p class="dialog-copy" id="clear-copy"></p>
+    <form class="dialog-actions" method="dialog">
+      <button class="button secondary-button" value="cancel" autofocus>Hủy</button>
+      <button class="button danger-button" value="clear">Xóa</button>
+    </form>
+  </dialog>
+</body>
+</html>

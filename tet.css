@@ -1,0 +1,242 @@
+:root[data-theme="tet"] {
+  color-scheme: dark;
+  --page: #1d0d11;
+  --header: #281317;
+  --card: #32191e;
+  --field: #251217;
+  --border: #613536;
+  --text: #fff2dd;
+  --muted: #e1c0ae;
+  --subtle: #cb9b8b;
+  --accent: #ffd686;
+  --green: #a0dbad;
+  --danger: #ffaca8;
+  --tet-control: #452329;
+  --tet-hover: #572b2f;
+  --tet-highlight: #bd7952;
+}
+
+[data-theme="tet"] body {
+  background: radial-gradient(ellipse at 28% 0%, #3e2432 0%, transparent 46rem), var(--page);
+}
+
+[data-theme="tet"] .app-header {
+  border-color: #593033;
+}
+
+[data-theme="tet"] :is(.header-button, .secondary-button, #theme-select) {
+  border-color: #734541;
+  background: var(--tet-control);
+  color: #ffe9cc;
+}
+
+[data-theme="tet"] :is(.header-button, .secondary-button, #theme-select):hover:not(:disabled) {
+  border-color: var(--tet-highlight);
+  background: var(--tet-hover);
+}
+
+[data-theme="tet"] .switch {
+  border-color: #8c5350;
+  background: #73413f;
+}
+
+[data-theme="tet"] .switch::after {
+  background: #fff4da;
+}
+
+[data-theme="tet"] .header-button[aria-pressed="true"] .switch {
+  border-color: #e9ac62;
+  background: #b36236;
+}
+
+[data-theme="tet"] .page-heading h1 {
+  color: #fff0d5;
+}
+
+[data-theme="tet"] .stage {
+  border-color: #68404b;
+  background:
+    radial-gradient(ellipse at 87% 10%, #53242d83 0%, transparent 46%),
+    radial-gradient(ellipse at 48% 43%, #462938 0%, #2c1a28 46%, transparent 76%),
+    #1c1420;
+}
+
+[data-theme="tet"] .stage::before {
+  content: none;
+}
+
+[data-theme="tet"] .stage::after {
+  position: absolute;
+  z-index: -1;
+  inset: 9px;
+  border: 1px solid #ffc97730;
+  border-radius: 12px;
+  pointer-events: none;
+  content: "";
+}
+
+[data-theme="tet"] .stage-stars {
+  display: none;
+}
+
+.tet-petals {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+[data-theme="tet"] .spin-controls {
+  position: relative;
+  z-index: 2;
+}
+
+[data-theme="tet"] .wheel::before {
+  border-color: #ffc97e55;
+}
+
+[data-theme="tet"] .wheel::after {
+  border-color: #ffc97e2e;
+}
+
+[data-theme="tet"] .wheel-rim {
+  border-color: #e6ac6c;
+  background: #6a3026;
+  box-shadow: 0 5px 23px #24070abb, 0 0 38px #ff9a623b, inset 0 0 0 1px #ffe0a069;
+}
+
+[data-theme="tet"] .pointer {
+  filter: drop-shadow(0 3px 3px #380d13e0);
+}
+
+[data-theme="tet"] .pointer::before {
+  background: linear-gradient(165deg, #fff1c6, #ffce76 70%, #c7793e);
+}
+
+[data-theme="tet"] .pointer::after {
+  background: linear-gradient(154deg, #fff5d1 25%, #f6c36e 100%);
+}
+
+[data-theme="tet"] .wheel-hub {
+  border-color: #f4c978;
+  background: radial-gradient(circle at 42% 33%, #7d3236, #42191e 76%);
+  color: #fff2d3;
+  box-shadow: 0 0 0 4px #4d171ab0, 0 4px 13px #2d080cbd, inset 0 0 0 3px #edb76a35;
+}
+
+[data-theme="tet"] .wheel-hub:hover:not(:disabled) {
+  background: #843733;
+  box-shadow: 0 0 0 5px #5a2224aa, 0 0 20px #ffb56c69;
+}
+
+[data-theme="tet"] .wheel-hub:disabled {
+  color: #eac4a4;
+}
+
+[data-theme="tet"] .stage.is-spinning .wheel-hub {
+  box-shadow: 0 0 0 4px #4d171ab0, 0 0 22px #ffbe7b80, inset 0 0 0 3px #edb76a35;
+}
+
+[data-theme="tet"] .primary-button {
+  border-color: #ffda91;
+  background: linear-gradient(111deg, #ffdc8f 0%, #edab50 100%);
+  color: #482213;
+  box-shadow: 0 4px 16px #f3944350, inset 0 1px 0 #fffae283;
+}
+
+[data-theme="tet"] .primary-button:hover:not(:disabled) {
+  background: linear-gradient(111deg, #ffe6a6 0%, #f8bc68 100%);
+  box-shadow: 0 5px 20px #f8a55b78, inset 0 1px 0 #fffae292;
+}
+
+[data-theme="tet"] .primary-button:active:not(:disabled) {
+  box-shadow: inset 0 2px 4px #8b411e69;
+}
+
+[data-theme="tet"] .primary-button:disabled {
+  border-color: #b9805890;
+  background: #79452f;
+  color: #f2d9bc;
+  box-shadow: none;
+}
+
+[data-theme="tet"] kbd {
+  border-color: #93594b;
+  background: #63332e;
+  color: #ffe3b1;
+}
+
+[data-theme="tet"] .tab[aria-selected="true"] {
+  color: var(--accent);
+}
+
+[data-theme="tet"] .tab[aria-selected="true"]::after {
+  background: var(--accent);
+}
+
+[data-theme="tet"] .tab-count {
+  background: #4e2a2e;
+  color: var(--muted);
+}
+
+[data-theme="tet"] .tab[aria-selected="true"] .tab-count {
+  background: #603730;
+  color: #ffe2a5;
+}
+
+[data-theme="tet"] :is(.field-heading label, .music-heading label, #entries, #track) {
+  color: var(--text);
+}
+
+[data-theme="tet"] :is(#entries, #track, .history-item) {
+  border-color: #673638;
+}
+
+[data-theme="tet"] :is(#entries:focus, #track:hover) {
+  border-color: var(--tet-highlight);
+}
+
+[data-theme="tet"] :is(#entries, .history-items) {
+  scrollbar-color: #874d49 var(--field);
+}
+
+[data-theme="tet"] :is(.list-actions .icon, .preview-button) {
+  color: #efbd83;
+}
+
+[data-theme="tet"] :is(.music-icon, .empty-icon, .preview-button[aria-pressed="true"]) {
+  border-color: #996047;
+  background: #5d3030;
+  color: var(--accent);
+}
+
+[data-theme="tet"] .dialog {
+  border-color: #985449;
+  background: #371b20;
+  box-shadow: 0 23px 70px #150508cc, 0 0 38px #db735147;
+}
+
+[data-theme="tet"] .dialog::backdrop {
+  background: #1b070ab8;
+}
+
+[data-theme="tet"] .result-dialog {
+  background: radial-gradient(ellipse at 50% 3%, #743237, transparent 68%), #371b20;
+}
+
+[data-theme="tet"] .result-icon {
+  border-color: #dcad68;
+  background: linear-gradient(155deg, #923c36, #66292a);
+  color: var(--accent);
+  box-shadow: 0 0 25px #f19a5c51;
+}
+
+[data-theme="tet"] .winner-name {
+  color: #ffdb94;
+}
+
+[data-theme="tet"] .dialog-copy {
+  color: var(--muted);
+}
